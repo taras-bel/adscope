@@ -1,0 +1,14 @@
+# Build artifacts
+/target/
+*.exe
+*.pdb
+
+# Local verification harness and artifacts (not published)
+verify.ps1
+src/bin/mock_ldap.rs
+vendor/*/src/bin/mock_ldap.rs
+tls_ldap_proxy.py
+update_registry.ps1
+out.json
+out_new.json
+README_ADAPE-SCRIPT.md

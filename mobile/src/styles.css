@@ -1,0 +1,105 @@
+:root {
+  color-scheme: dark;
+  --bg: #0d1117;
+  --card: #161b22;
+  --line: #30363d;
+  --text: #e6edf3;
+  --muted: #8b949e;
+  --accent: #f7a41d;
+  --green: #3fb950;
+  --red: #f85149;
+}
+
+* { box-sizing: border-box; }
+
+html, body {
+  margin: 0;
+  padding: 0;
+  background: var(--bg);
+  color: var(--text);
+  font-family: -apple-system, "Segoe UI", Roboto, sans-serif;
+  font-size: 15px;
+}
+
+main {
+  max-width: 560px;
+  margin: 0 auto;
+  padding: 16px 14px 40px;
+  padding-bottom: calc(40px + env(safe-area-inset-bottom));
+}
+
+header { margin-bottom: 14px; }
+h1 { margin: 0; font-size: 26px; color: var(--accent); letter-spacing: 0.5px; }
+.sub { margin: 2px 0 0; color: var(--muted); font-size: 13px; }
+h2 { font-size: 16px; margin: 0; }
+
+.card {
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  padding: 14px;
+  margin-bottom: 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+label { display: flex; flex-direction: column; gap: 6px; color: var(--muted); font-size: 12px; text-transform: uppercase; letter-spacing: 0.4px; }
+
+input, select {
+  background: var(--bg);
+  color: var(--text);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  padding: 10px 12px;
+  /* 16px keeps iOS from zooming on focus */
+  font-size: 16px;
+  width: 100%;
+}
+
+input[type="number"] { width: 100%; }
+input[type="checkbox"] {
+  width: 20px;
+  height: 20px;
+  margin-right: 6px;
+  accent-color: var(--accent);
+}
+
+.row { display: flex; gap: 10px; align-items: end; }
+.row > label { flex: 1; }
+.row.checks { align-items: center; }
+.row.checks label { flex-direction: row; align-items: center; text-transform: none; font-size: 13px; letter-spacing: 0; }
+.row.between { justify-content: space-between; align-items: center; }
+
+button {
+  background: var(--card);
+  color: var(--text);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  padding: 10px 16px;
+  font-size: 15px;
+  cursor: pointer;
+  /* comfortable touch target on phones */
+  min-height: 44px;
+}
+button:disabled { opacity: 0.4; cursor: default; }
+button.primary { background: var(--accent); color: #1a1200; border-color: var(--accent); font-weight: 600; flex: 1; min-height: 48px; }
+
+.chips { display: flex; flex-wrap: wrap; gap: 8px; }
+.chip { padding: 10px 14px; font-size: 13px; border-radius: 999px; min-height: 44px; }
+.chip.on { background: var(--accent); color: #1a1200; border-color: var(--accent); font-weight: 600; }
+
+.status { margin: 0; color: var(--muted); font-size: 13px; }
+.path { margin: 0; color: var(--green); font-size: 12px; word-break: break-all; }
+.empty { color: var(--muted); font-size: 13px; margin: 0; }
+
+.findings { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 8px; }
+.findings li { border: 1px solid var(--line); border-radius: 8px; padding: 8px 10px; display: flex; flex-direction: column; gap: 4px; }
+.badge { align-self: flex-start; font-size: 11px; text-transform: uppercase; letter-spacing: 0.5px; padding: 2px 8px; border-radius: 999px; background: #21262d; color: var(--accent); border: 1px solid var(--line); }
+.evidence { font-size: 13px; }
+code { font-size: 12px; color: var(--muted); word-break: break-all; font-family: ui-monospace, Consolas, monospace; }
+
+footer { text-align: center; color: var(--muted); font-size: 12px; margin-top: 8px; }
+
+pre.log { margin: 0; font-size: 12px; line-height: 1.5; white-space: pre-wrap; word-break: break-all; font-family: ui-monospace, Consolas, monospace; color: var(--text); }
+pre.log .err { color: var(--red); }

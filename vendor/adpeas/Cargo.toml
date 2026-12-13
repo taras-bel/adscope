@@ -1,0 +1,16 @@
+[package]
+name = "adpeas"
+version = "0.1.0"
+edition = "2021"
+description = "adPEAS Rust port: AD privilege escalation enumeration (work in progress). Authorized testing only."
+
+[[bin]]
+name = "adpeas"
+path = "src/main.rs"
+
+[dependencies]
+anyhow = "1"
+serde_json = "1"
+base64 = "0.22"
+bloodyad = { path = "../bloodyad" }
+certi = { path = "../certi" }

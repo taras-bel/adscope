@@ -1,0 +1,50 @@
+name: CI
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  build-and-test:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [windows-latest, ubuntu-latest, macos-latest]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dtolnay/rust-toolchain@stable
+      - name: Unit tests (tool)
+        run: cargo test --release
+      - name: Unit tests (vendored adpeas)
+        run: cargo test --release --lib
+        working-directory: vendor/adpeas
+      - name: Build release binary
+        run: cargo build --release
+
+  check-ios-engine:
+    runs-on: macos-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dtolnay/rust-toolchain@stable
+        with:
+          targets: aarch64-apple-ios
+      - name: Engine check (iOS)
+        run: cargo check --target aarch64-apple-ios
+
+  check-mobile:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dtolnay/rust-toolchain@stable
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: Frontend deps
+        run: npm ci
+        working-directory: mobile
+      - name: Frontend build
+        run: npm run build
+        working-directory: mobile
+      - name: Rust check (Tauri shell)
+        run: cargo check --manifest-path mobile/src-tauri/Cargo.toml
